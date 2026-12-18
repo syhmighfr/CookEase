@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.UserProfileChangeRequest
 
 class RegisterActivity : AppCompatActivity() {
 
@@ -34,20 +35,30 @@ class RegisterActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
+            if (profileName(name) == null) {
+                etName.error = getString(R.string.profile_invalid)
+                return@setOnClickListener
+            }
+
             if (password != confirmPassword) {
                 Toast.makeText(this, "Passwords do not match", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
+            btnRegister.isEnabled = false
+            tvLoginLink.isEnabled = false
             auth.createUserWithEmailAndPassword(email, password)
-                .addOnSuccessListener {
-                    Toast.makeText(this, "Registration successful. Please log in.", Toast.LENGTH_LONG).show()
-                    auth.signOut()
-                    startActivity(Intent(this, LoginActivity::class.java)
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
-                    finish()
+                .addOnSuccessListener { result ->
+                    val user = result.user ?: return@addOnSuccessListener
+                    val request = UserProfileChangeRequest.Builder().setDisplayName(name).build()
+                    user.updateProfile(request).addOnCompleteListener { update ->
+                        if (auth.currentUser?.uid != user.uid) return@addOnCompleteListener
+                        finishRegistration(update.isSuccessful)
+                    }
                 }
                 .addOnFailureListener {
+                    btnRegister.isEnabled = true
+                    tvLoginLink.isEnabled = true
                     Toast.makeText(this, "Registration failed: ${it.message}", Toast.LENGTH_LONG).show()
                 }
         }
@@ -56,5 +67,14 @@ class RegisterActivity : AppCompatActivity() {
             startActivity(Intent(this, LoginActivity::class.java))
             finish()
         }
+    }
+
+    private fun finishRegistration(saved: Boolean) {
+        Toast.makeText(this, if (saved) R.string.profile_registered else R.string.profile_retry_name,
+            Toast.LENGTH_LONG).show()
+        auth.signOut()
+        startActivity(Intent(this, LoginActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        finish()
     }
 }

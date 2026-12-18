@@ -1,0 +1,17 @@
+<resources>
+    <string name="profile_title">My profile</string>
+    <string name="profile_email">Sign-in email</string>
+    <string name="profile_name">Display name</string>
+    <string name="profile_save">Save profile</string>
+    <string name="profile_invalid">Enter a name between 1 and 60 characters.</string>
+    <string name="profile_registered">Account created. Please sign in.</string>
+    <string name="profile_retry_name">Account created. Sign in and set your name in Profile.</string>
+    <string name="profile_loading">Checking your profile…</string>
+    <string name="profile_pending">Waiting for Firebase to confirm your changes…</string>
+    <string name="profile_saved">Profile saved.</string>
+    <string name="profile_cache">Showing local details. Cloud sync is unavailable.</string>
+    <string name="profile_error">Could not save your profile. Check your connection and Firestore access, then try again.</string>
+    <string name="profile_help">Save your name to use it across your devices.</string>
+    <string name="profile_current">Your profile is up to date.</string>
+    <string name="profile_back">Back to Home</string>
+</resources>

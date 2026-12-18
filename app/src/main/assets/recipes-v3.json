@@ -1,0 +1,251 @@
+[
+  {
+    "id": 1,
+    "title": "Nasi Lemak",
+    "originalHash": "3395c539dd8e8a5d1f04a441a2fade2d120ccf3026519f251d366edd9ead9385",
+    "duration": "40 mins",
+    "ingredients": [
+      "1 cup jasmine rice",
+      "3/4 cup coconut milk",
+      "1/2 cup water",
+      "1 pandan leaf, knotted",
+      "1/4 tsp salt",
+      "1/4 cup fried anchovies (ikan bilis)",
+      "1/4 cup roasted peanuts",
+      "2 hard-boiled eggs",
+      "1/2 cucumber, sliced",
+      "4 tbsp sambal nasi lemak"
+    ],
+    "steps": [
+      "Rinse the rice and drain well.",
+      "Combine the rice, coconut milk, water, pandan and salt in a saucepan. Bring to a gentle simmer.",
+      "Cover and cook on low for 15 minutes or until tender. Rest off the heat for 10 minutes.",
+      "Remove the pandan and fluff the rice. Divide between two plates and serve with anchovies, peanuts, halved eggs, cucumber and sambal."
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Nasi Goreng Sardin",
+    "originalHash": "05be4624353e40ea257de93fc449af4e60b188cc6aae20cee3ad8480ef580b1b",
+    "duration": "15 mins",
+    "ingredients": [
+      "2 cups cooked rice",
+      "1 small can sardines in tomato sauce",
+      "1 shallot, sliced",
+      "2 garlic cloves, minced",
+      "1 red chilli, sliced",
+      "1 tbsp oil",
+      "1 tbsp soy sauce",
+      "1 lime, halved"
+    ],
+    "steps": [
+      "Drain the sardines, reserving two tablespoons of sauce. Break the fish into chunks.",
+      "Heat the oil in a wok. Fry the shallot, garlic and chilli until fragrant.",
+      "Add the sardines and reserved sauce. Cook until the sauce thickens.",
+      "Toss in the rice and soy sauce. Stir-fry until steaming hot and serve with lime."
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Bihun Goreng",
+    "originalHash": "05b4bfc51873286e2c82c754b4884fee02a4cbacd67727f936a2e6d47962e483",
+    "duration": "25 mins",
+    "ingredients": [
+      "150 g rice vermicelli (bihun)",
+      "2 tbsp oil",
+      "2 garlic cloves, chopped",
+      "1 tbsp chilli paste",
+      "1 egg, beaten",
+      "1 cup shredded cabbage",
+      "1/2 carrot, julienned",
+      "2 tbsp light soy sauce",
+      "1 tbsp sweet soy sauce",
+      "1/4 cup water",
+      "1 cup bean sprouts"
+    ],
+    "steps": [
+      "Soften the vermicelli according to the packet directions and drain.",
+      "Heat the oil in a wok. Fry the garlic and chilli paste until fragrant.",
+      "Push the paste aside and scramble the egg until set. Add the cabbage and carrot and stir-fry for two minutes.",
+      "Add the noodles, both sauces and water. Toss until the liquid is absorbed and the noodles are tender.",
+      "Add the sprouts and stir-fry until cooked through."
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Limau Ais",
+    "originalHash": "d01736ebf087a212627425f86b629b92742556940dd5ba16fcacd8d30ccb3268",
+    "duration": "5 mins",
+    "ingredients": [
+      "6 calamansi limes (limau kasturi)",
+      "2 tbsp sugar",
+      "2 tbsp warm water",
+      "2 cups cold water",
+      "Ice cubes"
+    ],
+    "steps": [
+      "Dissolve the sugar in the warm water.",
+      "Halve the calamansi and strain the juice into a jug.",
+      "Stir in the syrup and cold water. Pour over ice."
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Laksa Kedah",
+    "originalHash": "10f56fa9055eefc53a11b7563e048519b5dfe547a9d63cae3bfffe0034547112",
+    "duration": "45 mins",
+    "ingredients": [
+      "300 g cooked mackerel, deboned",
+      "1 litre fish stock",
+      "4 shallots",
+      "2 garlic cloves",
+      "2 tbsp dried chilli paste",
+      "1 tsp toasted shrimp paste (belacan)",
+      "2 tbsp tamarind concentrate",
+      "1 handful Vietnamese coriander (daun kesum)",
+      "1 torch ginger bud, sliced",
+      "Salt to taste",
+      "400 g fresh thick rice noodles",
+      "1/2 cucumber, shredded",
+      "1 red onion, sliced",
+      "1 lime, cut into wedges"
+    ],
+    "steps": [
+      "Flake the mackerel and check for any remaining bones.",
+      "Blend the shallots, garlic, chilli paste and belacan with a ladle of stock.",
+      "Bring the remaining stock to a simmer with the blended paste, tamarind, daun kesum and half the torch ginger. Simmer for 15 minutes.",
+      "Stir in the fish and simmer for another 15 minutes. Season with salt.",
+      "Prepare and drain the noodles according to the packet. Ladle the broth over the noodles and top with cucumber, onion, remaining ginger flower and lime."
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Roti Canai Kosong",
+    "originalHash": "131ce1ac071c5c5f39b460e6a2f0f19e06b3db4acb78be0a99af2bb72e02276c",
+    "duration": "3 hrs 30 mins",
+    "ingredients": [
+      "2 cups plain flour",
+      "1/2 tsp salt",
+      "1 tsp sugar",
+      "2/3 cup water",
+      "2 tbsp softened ghee",
+      "2 tbsp vegetable oil"
+    ],
+    "steps": [
+      "Combine flour, salt and sugar. Gradually mix in water to make a soft dough.",
+      "Knead with half the ghee for 10 minutes until elastic. Divide into four balls, coat in oil, cover and rest for three hours.",
+      "On an oiled worktop, stretch each ball into a thin sheet. Dab with the remaining ghee and fold the sides inward to form a square.",
+      "Flatten gently and cook on a lightly oiled griddle over medium heat for two to three minutes per side, until golden and cooked through.",
+      "Gently press the edges together to loosen the layers before serving."
+    ]
+  },
+  {
+    "id": 16,
+    "title": "Kangkung Belacan",
+    "originalHash": "66c25b2b8c0a9f989172cb213036961a9107f1b68dab2afa982c8fc2ac313eb6",
+    "duration": "15 mins",
+    "ingredients": [
+      "300 g water spinach (kangkung)",
+      "2 shallots",
+      "2 garlic cloves",
+      "2 red chillies",
+      "1 tsp toasted shrimp paste (belacan)",
+      "1 tbsp oil",
+      "2 tbsp water"
+    ],
+    "steps": [
+      "Wash and cut the kangkung into short lengths. Separate the stems from the leaves.",
+      "Pound the shallots, garlic, chillies and belacan into a coarse paste.",
+      "Heat the oil and fry the paste until fragrant. Add the stems and stir-fry for two minutes.",
+      "Toss in the leaves and water. Cook until tender and serve immediately."
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Maggi Goreng",
+    "originalHash": "bd110d29f19982b243eca5d782516e48d9db13976c4dd9fa17ab08bdcc2e78fc",
+    "duration": "15 mins",
+    "ingredients": [
+      "1 packet curry instant noodles",
+      "1 tbsp oil",
+      "1 garlic clove, minced",
+      "1 egg",
+      "1/2 cup shredded cabbage",
+      "1/2 cup bean sprouts",
+      "1 tbsp sweet soy sauce",
+      "1 lime wedge"
+    ],
+    "steps": [
+      "Boil the noodles until just pliable, then drain. Reserve half the seasoning sachet.",
+      "Heat the oil, fry the garlic and scramble the egg until set.",
+      "Stir-fry the cabbage and sprouts until cooked. Add the noodles, reserved seasoning and sweet soy sauce.",
+      "Toss over high heat until evenly coated. Serve with lime."
+    ]
+  },
+  {
+    "id": 18,
+    "title": "Lempeng Kelapa",
+    "originalHash": "c68bf2d4f8abb1f64bb55826c724c13736a6770031ebf9a4ba7fb584d29e7408",
+    "duration": "20 mins",
+    "ingredients": [
+      "1 cup plain flour",
+      "1 cup freshly grated coconut",
+      "1/4 tsp salt",
+      "1 cup water",
+      "1 tbsp coconut oil"
+    ],
+    "steps": [
+      "Stir the flour, grated coconut and salt together.",
+      "Gradually add the water to form a thick, spreadable batter.",
+      "Brush a pan with coconut oil and warm it over medium heat. Spread a ladle of batter into a thin round.",
+      "Cook for two to three minutes per side until golden and cooked through. Repeat with the remaining batter."
+    ]
+  },
+  {
+    "id": 24,
+    "title": "Bubur Kacang Hijau",
+    "originalHash": "31844e5657a12e4b3cd2491c31da6c3ae2ebc03f60c30ec2f5d744d9e6d200b7",
+    "duration": "1 hr",
+    "ingredients": [
+      "1 cup dried mung beans",
+      "5 cups water",
+      "2 pandan leaves, knotted",
+      "100 g palm sugar, chopped",
+      "1 cup coconut milk",
+      "1/4 tsp salt"
+    ],
+    "steps": [
+      "Rinse the mung beans and place in a pot with water and pandan.",
+      "Bring to a boil, then simmer for 35 to 45 minutes until the beans are very soft.",
+      "Add the palm sugar and stir until dissolved.",
+      "Stir in coconut milk and salt. Simmer gently for five minutes, remove the pandan and serve warm."
+    ],
+    "oldCategory": "Dish",
+    "category": "Desserts"
+  },
+  {
+    "id": 28,
+    "title": "Mee Sup Kosong",
+    "originalHash": "5fba81ae17d338fc5407796b114b08cbb1b809f4f8a721d52bf58453030856c6",
+    "duration": "20 mins",
+    "ingredients": [
+      "300 g fresh yellow noodles",
+      "1 litre vegetable stock",
+      "2 garlic cloves, minced",
+      "2 cm ginger, sliced",
+      "1 tbsp oil",
+      "1 tbsp light soy sauce",
+      "1 spring onion, sliced",
+      "2 tbsp fried shallots",
+      "White pepper to taste"
+    ],
+    "steps": [
+      "Heat the oil in a pot and fry the garlic and ginger until fragrant.",
+      "Add stock and soy sauce. Simmer for 10 minutes and season with white pepper.",
+      "Blanch the noodles according to the packet directions, drain and divide between bowls.",
+      "Pour the hot broth over the noodles. Garnish with spring onion and fried shallots."
+    ],
+    "oldCategory": "Salad",
+    "category": "Dish"
+  }
+]

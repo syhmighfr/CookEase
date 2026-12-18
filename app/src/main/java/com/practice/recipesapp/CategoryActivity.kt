@@ -3,13 +3,12 @@ package com.practice.recipesapp
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.room.Room
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import com.practice.recipesapp.databinding.ActivityCategoryBinding
 
 class CategoryActivity : AppCompatActivity() {
 
-    private lateinit var rvAdapter: CategoryAdapter
-    private lateinit var dataList: ArrayList<Recipe>
     private val binding by lazy {
         ActivityCategoryBinding.inflate(layoutInflater)
     }
@@ -27,27 +26,12 @@ class CategoryActivity : AppCompatActivity() {
     }
 
     private fun setupRecyclerView() {
-
-        dataList = ArrayList()
-        binding.rvCategory.layoutManager =
-            LinearLayoutManager(this)
-
-        var db = Room.databaseBuilder(this@CategoryActivity, AppDatabase::class.java, "db_name")
-            .allowMainThreadQueries()
-            .fallbackToDestructiveMigration()
-            .createFromAsset("recipe.db")
-            .build()
-
-        var daoObject = db.getDao()
-        var recipes = daoObject.getAll()
-
-        for (i in recipes!!.indices) {
-            if (recipes[i]!!.category.contains(intent.getStringExtra("CATEGORY")!!)) {
-                dataList.add(recipes[i]!!)
-            }
-            rvAdapter = CategoryAdapter(dataList, this)
-            binding.rvCategory.adapter = rvAdapter
+        binding.rvCategory.layoutManager = LinearLayoutManager(this)
+        val dao = AppDatabase.getDatabase(this).getDao()
+        val category = intent.getStringExtra("CATEGORY") ?: return
+        lifecycleScope.launch {
+            val recipes = dao.getAll().filterTo(arrayListOf()) { it.category.contains(category) }
+            binding.rvCategory.adapter = CategoryAdapter(recipes, this@CategoryActivity)
         }
     }
-
 }

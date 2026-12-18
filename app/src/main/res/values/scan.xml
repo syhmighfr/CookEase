@@ -1,0 +1,27 @@
+<resources>
+    <string name="scan_camera">Take photo</string>
+    <string name="scan_gallery">Gallery</string>
+    <string name="scan_preview">Ingredient photo</string>
+    <string name="scan_hint">Place one or more ingredients apart in good light.</string>
+    <string name="scan_local">Scans run on your phone. Add missing items in English or Malay.</string>
+    <string name="scan_closeup">Single item mode · garlic, egg or cili padi only</string>
+    <string name="scan_manual">Egg, bawang putih…</string>
+    <string name="scan_add">Add</string>
+    <string name="scan_find">Find recipes</string>
+    <string name="scan_busy">Looking for ingredients…</string>
+    <string name="scan_review">Suggested items · %1$s. Remove any incorrect matches.</string>
+    <string name="scan_none">No clear match. Try another angle or enter items below.</string>
+    <string name="scan_failed">Could not scan this image. Try another photo or enter items below.</string>
+    <string name="scan_missing_camera">Camera unavailable. Try Gallery instead.</string>
+    <string name="scan_empty">Add an ingredient first.</string>
+    <string name="scan_no_matches">No matching recipes. Try a different ingredient.</string>
+    <string name="scan_match">%1$s\n%2$d of %3$d selected items matched</string>
+
+    <style name="ScanButton" parent="Widget.Material3.Button">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="backgroundTint">@color/auth_green</item>
+        <item name="cornerRadius">16dp</item>
+    </style>
+</resources>

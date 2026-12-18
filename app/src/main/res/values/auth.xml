@@ -1,0 +1,34 @@
+<resources>
+    <color name="auth_green">#095641</color>
+    <string name="auth_brand">CookEase</string>
+    <string name="auth_tagline">Malaysian recipes for every day</string>
+    <string name="auth_register">Create account</string>
+    <string name="auth_login">Sign in</string>
+    <string name="auth_welcome">Welcome back</string>
+    <string name="auth_join">Create your account</string>
+    <string name="auth_existing">Already have an account?  <b>Sign in</b></string>
+    <string name="auth_new">New to CookEase?  <b>Create an account</b></string>
+    <string name="auth_Name">Full name</string>
+    <string name="auth_Email">Email address</string>
+    <string name="auth_Password">Password</string>
+    <string name="auth_ConfirmPassword">Confirm password</string>
+
+    <style name="AuthField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">16dp</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="boxStrokeColor">@color/auth_green</item>
+        <item name="hintTextColor">@color/auth_green</item>
+    </style>
+
+    <style name="AuthInput" parent="Widget.Material3.TextInputEditText.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:singleLine">true</item>
+    </style>
+</resources>

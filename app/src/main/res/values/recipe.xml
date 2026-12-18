@@ -1,0 +1,21 @@
+<resources>
+    <string name="recipe_back">Back</string>
+    <string name="recipe_fit">Show full photo</string>
+    <string name="recipe_crop">Fill photo area</string>
+    <string name="recipe_ingredients">Ingredients</string>
+    <string name="recipe_steps">Steps</string>
+    <string name="recipe_progress">%1$d of %2$d ready</string>
+    <string name="recipe_duration">Cooking time · %1$s</string>
+    <string name="recipe_step">Step %1$d</string>
+    <string name="recipe_empty">No ingredients listed</string>
+    <string name="recipe_no_steps">No instructions available</string>
+    <style name="RecipeImageButton">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_margin">16dp</item>
+        <item name="android:background">@drawable/card_back_btn</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:padding">13dp</item>
+        <item name="tint">@color/auth_green</item>
+    </style>
+</resources>

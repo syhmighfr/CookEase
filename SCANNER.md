@@ -1,0 +1,11 @@
+# CookEase offline ingredient scanner
+
+The bundled [Smart Fridge YOLO11n model](https://huggingface.co/BeimingJingli/smart-fridge-yolo11n/tree/efd07f21962e1a1d9d21b102ab870e1fa2f88980) by BeimingJingli is an unmodified copy of model.onnx renamed ingredients.onnx. SHA-256 is `dae54cf97d92d944b6a8b7efc8fd240955a0cc31508319736892d0cc39aa0bc8`. Its [AGPL-3.0 licence](https://www.gnu.org/licenses/agpl-3.0.html) and [Ultralytics licensing terms](https://www.ultralytics.com/license) need review before distributing the app, particularly for proprietary releases. The publisher credits [Fridge Food Images v14](https://universe.roboflow.com/fridge-dataset/fridge-food-images/dataset/14) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). No dataset images are bundled.
+
+The detector runs on CPU with ONNX Runtime Android. Label indices follow the published classes.txt, with spelling and common names normalized for display. The output has four box coordinates followed by 30 class scores per candidate. A 0.50 score cutoff and 0.50 intersection-over-union suppression are starting values. Validate on held-out kitchen photos before release.
+
+The second pass uses the [Google EfficientDet-Lite0 COCO model](https://storage.googleapis.com/download.tensorflow.org/models/tflite/task_library/object_detection/android/lite-model_efficientdet_lite0_detection_metadata_1.tflite) saved as produce.tflite, SHA-256 `2e04c53bfeac0ac2a30c057c7e2a777594ce39baaac35a92f74fb1e8c4fc4e0b`. It supplies apple, banana, orange, broccoli and carrot detections at a 0.35 cutoff across the original and horizontally mirrored views, taking priority over fridge proposals with more than 0.45 intersection-over-union. Both TFLite models use unsigned RGB bytes.
+
+Garlic, onion, pandan and many local ingredients are outside this detector's vocabulary. Use the separate close-up classifier only for the three ingredients listed in labels.txt. It is a forced choice model, so an unrelated object can score highly. Review suggestions and use manual entry for missing items.
+
+Test single items, mixed scenes, empty counters, rotation and permission cancellation on a physical device. Recipe ranking counts selected ingredient names found in the ingredient list. It does not imply a complete recipe or sufficient quantities.

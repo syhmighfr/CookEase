@@ -1,262 +1,236 @@
-<?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".HomeActivity">
+    android:background="#FAFAF6"
+    android:fillViewport="true">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:orientation="vertical"
         android:paddingBottom="24dp">
 
-        <!-- Removed Top Left Icon (imageView) -->
-
-        <ImageView
-            android:id="@+id/btnMenu"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="16dp"
-            android:padding="8dp"
-            android:contentDescription="More menu"
-            android:src="@drawable/baseline_menu_24"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-        <!-- Decorative top image -->
-        <ImageView
-            android:id="@+id/imageView2"
-            android:layout_width="190dp"
-            android:layout_height="190dp"
-            android:layout_marginTop="90dp"
-            android:layout_marginEnd="-10dp"
-            android:rotation="-10"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/home_assest1" />
-
-        <!-- Greeting -->
-        <TextView
-            android:id="@+id/textView2"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="24dp"
-            android:fontFamily="@font/poppins"
-            android:text="Hello"
-            android:textColor="@color/black"
-            android:textSize="28sp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/btnMenu" />
+            android:gravity="center_vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="10dp">
 
-        <TextView
-            android:id="@+id/textView3"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:fontFamily="@font/poppins"
-            android:text="foodie!"
-            android:textColor="@color/purple_500"
-            android:textSize="28sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toEndOf="@+id/textView2"
-            app:layout_constraintTop_toTopOf="@+id/textView2" />
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/poppins"
+                android:letterSpacing="-0.04"
+                android:text="@string/auth_brand"
+                android:textColor="@color/auth_green"
+                android:textSize="28sp"
+                android:textStyle="bold" />
 
-        <!-- Question -->
-        <TextView
-            android:id="@+id/textView4"
-            android:layout_width="270dp"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins_light"
-            android:text="Which Malaysian food would you like to cook ?"
-            android:textColor="#424242"
-            android:textSize="17sp"
-            app:layout_constraintStart_toStartOf="@+id/textView2"
-            app:layout_constraintTop_toBottomOf="@+id/textView2" />
+            <ImageButton
+                android:id="@+id/btnMenu"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/home_menu"
+                android:src="@drawable/baseline_menu_24"
+                app:tint="@color/auth_green" />
+        </LinearLayout>
 
-        <!-- Search Bar -->
-        <EditText
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/search"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="24dp"
-            android:background="@drawable/searchview"
-            android:ems="10"
-            android:focusable="false"
-            android:fontFamily="@font/poppins_light"
-            android:hint="Search recipe"
-            android:inputType="none"
-            android:paddingStart="47dp"
-            android:textColorHint="#5A5858"
-            android:textSize="17sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/textView4" />
-
-        <ImageView
-            android:id="@+id/imageView3"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginStart="33dp"
-            android:layout_marginTop="22dp"
-            android:padding="5dp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/textView4"
-            app:srcCompat="@drawable/search_ic" />
-
-        <!-- Category Title -->
-        <TextView
-            android:id="@+id/textView5"
-            android:layout_width="270dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="26dp"
-            android:fontFamily="@font/poppins"
-            android:text="Categories"
-            android:textColor="@color/black"
-            android:textSize="20sp"
-            app:layout_constraintStart_toStartOf="@+id/textView2"
-            app:layout_constraintTop_toBottomOf="@+id/search" />
-
-        <!-- Category ScrollView -->
-        <HorizontalScrollView
-            android:id="@+id/horizontalScrollView"
+            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:scrollbars="none"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/textView5">
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:gravity="start|center_vertical"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minHeight="52dp"
+            android:paddingStart="16dp"
+            android:text="@string/home_search"
+            android:textColor="#52655E"
+            android:textSize="16sp"
+            app:backgroundTint="@color/white"
+            app:cornerRadius="16dp"
+            app:icon="@drawable/search_ic"
+            app:iconPadding="12dp"
+            app:iconSize="21dp"
+            app:iconTint="@color/auth_green"
+            app:strokeColor="#D8E0DA" />
 
-            <RelativeLayout
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/btnScanIngredients"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="18dp"
+            android:layout_marginEnd="20dp"
+            android:clickable="true"
+            android:contentDescription="@string/home_scan"
+            android:focusable="true"
+            app:cardBackgroundColor="@color/auth_green"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="135dp"
-                android:paddingLeft="20dp"
-                android:paddingRight="20dp">
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:paddingStart="20dp">
 
-                <!-- Category icons -->
-                <ImageView
-                    android:id="@+id/salad"
-                    style="@style/my_Style"
-                    android:background="@drawable/category_card_bc"
-                    app:srcCompat="@drawable/category_salad" />
-
-                <TextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_below="@id/salad"
-                    android:layout_alignStart="@id/salad"
-                    android:layout_alignEnd="@id/salad"
-                    android:layout_marginTop="3dp"
-                    android:fontFamily="@font/poppins_light"
-                    android:gravity="center"
-                    android:text="Salad"
-                    android:textColor="@color/black"
-                    android:textSize="17sp" />
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:paddingTop="18dp"
+                    android:paddingBottom="18dp">
 
-                <ImageView
-                    android:id="@+id/mainDish"
-                    style="@style/my_Style"
-                    android:layout_marginStart="17dp"
-                    android:layout_toEndOf="@id/salad"
-                    android:background="@drawable/category_card_bc"
-                    app:srcCompat="@drawable/drinks" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins"
+                        android:text="@string/home_headline"
+                        android:textColor="@color/white"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/mainDish"
-                    android:layout_alignStart="@id/mainDish"
-                    android:layout_alignEnd="@id/mainDish"
-                    android:layout_marginTop="3dp"
-                    android:fontFamily="@font/poppins_light"
-                    android:gravity="center"
-                    android:text="Main"
-                    android:textColor="@color/black"
-                    android:textSize="17sp" />
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        app:cardBackgroundColor="#FCE394"
+                        app:cardCornerRadius="22dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="0dp">
 
-                <ImageView
-                    android:id="@+id/drinks"
-                    style="@style/my_Style"
-                    android:layout_marginStart="17dp"
-                    android:layout_toEndOf="@id/mainDish"
-                    android:background="@drawable/category_card_bc"
-                    app:srcCompat="@drawable/catergory_drinks" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/drinks"
-                    android:layout_alignStart="@id/drinks"
-                    android:layout_alignEnd="@id/drinks"
-                    android:layout_marginTop="3dp"
-                    android:fontFamily="@font/poppins_light"
-                    android:gravity="center"
-                    android:text="Drinks"
-                    android:textColor="@color/black"
-                    android:textSize="17sp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:minHeight="40dp"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
+                            android:text="@string/home_scan"
+                            android:textColor="#113D30"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </com.google.android.material.card.MaterialCardView>
+                </LinearLayout>
 
                 <ImageView
-                    android:id="@+id/desserts"
-                    style="@style/my_Style"
-                    android:layout_marginStart="17dp"
-                    android:layout_toEndOf="@id/drinks"
-                    android:background="@drawable/category_card_bc"
-                    app:srcCompat="@drawable/category_dessert" />
+                    android:layout_width="118dp"
+                    android:layout_height="136dp"
+                    android:layout_gravity="bottom"
+                    android:layout_marginEnd="12dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitEnd"
+                    android:src="@drawable/chef" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/desserts"
-                    android:layout_alignStart="@id/desserts"
-                    android:layout_alignEnd="@id/desserts"
-                    android:layout_marginTop="3dp"
-                    android:fontFamily="@font/poppins_light"
-                    android:gravity="center"
-                    android:text="Desserts"
-                    android:textColor="@color/black"
-                    android:textSize="17sp" />
-            </RelativeLayout>
-        </HorizontalScrollView>
-
-        <!-- Popular Recipes -->
         <TextView
-            android:id="@+id/textView9"
-            android:layout_width="270dp"
+            style="@style/HomeHeading"
+            android:text="@string/home_categories" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:fontFamily="@font/poppins"
-            android:text="Popular recipe"
-            android:textColor="@color/black"
-            android:textSize="20sp"
-            app:layout_constraintStart_toStartOf="@+id/textView5"
-            app:layout_constraintTop_toBottomOf="@+id/horizontalScrollView" />
+            android:baselineAligned="false"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/salad"
+                style="@style/HomeCategory"
+                app:cardBackgroundColor="#E2F2DA">
+
+                <LinearLayout
+                    style="@style/HomeCategoryContent">
+
+                    <ImageView
+                        style="@style/HomeCategoryIcon"
+                        android:src="@drawable/category_salad" />
+
+                    <TextView
+                        style="@style/HomeCategoryLabel"
+                        android:text="@string/home_salad" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/mainDish"
+                style="@style/HomeCategory"
+                app:cardBackgroundColor="#FFE8C9">
+
+                <LinearLayout
+                    style="@style/HomeCategoryContent">
+
+                    <ImageView
+                        style="@style/HomeCategoryIcon"
+                        android:src="@drawable/category_main" />
+
+                    <TextView
+                        style="@style/HomeCategoryLabel"
+                        android:text="@string/home_mainDish" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/drinks"
+                style="@style/HomeCategory"
+                app:cardBackgroundColor="#DDEFF4">
+
+                <LinearLayout
+                    style="@style/HomeCategoryContent">
+
+                    <ImageView
+                        style="@style/HomeCategoryIcon"
+                        android:src="@drawable/catergory_drinks" />
+
+                    <TextView
+                        style="@style/HomeCategoryLabel"
+                        android:text="@string/home_drinks" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/desserts"
+                style="@style/HomeCategory"
+                app:cardBackgroundColor="#FAE0E4">
+
+                <LinearLayout
+                    style="@style/HomeCategoryContent">
+
+                    <ImageView
+                        style="@style/HomeCategoryIcon"
+                        android:src="@drawable/category_dessert" />
+
+                    <TextView
+                        style="@style/HomeCategoryLabel"
+                        android:text="@string/home_desserts" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <TextView
+            style="@style/HomeHeading"
+            android:text="@string/home_popular" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv_popular"
             android:layout_width="match_parent"
-            android:layout_height="250dp"
-            android:layout_marginTop="15dp"
-            app:layout_constraintTop_toBottomOf="@+id/textView9"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-        <!-- 📷 Scan Ingredients Button -->
-        <Button
-            android:id="@+id/btnScanIngredients"
-            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="24dp"
-            android:layout_marginBottom="16dp"
-            android:text="📷 Scan Ingredients"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/rv_popular" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
+            android:clipToPadding="false"
+            android:paddingStart="20dp"
+            android:paddingEnd="6dp"
+            android:paddingBottom="6dp" />
+    </LinearLayout>
 </ScrollView>

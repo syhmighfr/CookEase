@@ -2,19 +2,17 @@ package com.practice.recipesapp
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.PopupMenu
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.room.Room
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import com.google.firebase.auth.FirebaseAuth
 import com.practice.recipesapp.databinding.ActivityHomeBinding
 
 class HomeActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityHomeBinding
-    private lateinit var rvAdapter: PopularAdapter
-    private lateinit var dataList: ArrayList<Recipe>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -58,7 +56,7 @@ class HomeActivity : AppCompatActivity() {
                         true
                     }
                     R.id.menu_profile -> {
-                        Toast.makeText(this, "Profile clicked", Toast.LENGTH_SHORT).show()
+                        startActivity(Intent(this, ProfileActivity::class.java))
                         true
                     }
                     R.id.menu_logout -> {
@@ -82,38 +80,12 @@ class HomeActivity : AppCompatActivity() {
     }
 
     private fun setupRecyclerView() {
-        dataList = ArrayList()
-        binding.rvPopular.layoutManager =
-            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
-
-        val db = Room.databaseBuilder(this, AppDatabase::class.java, "db_name")
-            .allowMainThreadQueries()
-            .fallbackToDestructiveMigration()
-            .createFromAsset("recipe.db")
-            .build()
-
-        // Assuming your AppDatabase has a method getDao() that returns your Dao interface
-        // (e.g., RecipeDao)
-        val daoObject = db.getDao()
-
-        // --- MODIFIED SECTION START ---
-        // First, get the result from the DAO. It can be a null list, or a list containing null recipes.
-        val nullableRecipeList: List<Recipe?>? = daoObject.getAll()
-
-        // Now, process it to get a non-null list of non-null Recipe objects.
-        // 1. If nullableRecipeList is null, `recipes` becomes an empty list.
-        // 2. If nullableRecipeList is not null, `filterNotNull()` removes any null Recipe objects from it.
-        val recipes: List<Recipe> = nullableRecipeList?.filterNotNull() ?: emptyList()
-        // --- MODIFIED SECTION END ---
-
-        for (recipe in recipes) { // 'recipes' is now List<Recipe>, so 'recipe' is Recipe (non-null)
-            // You still need to handle nullability for properties OF the Recipe object itself
-            if (recipe.category?.contains("Popular") == true) {
-                dataList.add(recipe)
-            }
+        binding.rvPopular.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        val dao = AppDatabase.getDatabase(this).getDao()
+        val category = "Popular"
+        lifecycleScope.launch {
+            val recipes = dao.getAll().filterTo(arrayListOf()) { it.category.contains(category) }
+            binding.rvPopular.adapter = PopularAdapter(recipes, this@HomeActivity)
         }
-
-        rvAdapter = PopularAdapter(dataList, this) // dataList will be ArrayList<Recipe>
-        binding.rvPopular.adapter = rvAdapter
     }
 }

@@ -66,6 +66,7 @@ dependencies {
 
     // Firebase
     implementation("com.google.firebase:firebase-auth-ktx:22.3.0")
+    implementation("com.google.firebase:firebase-firestore:24.10.3")
 
     // Room Database
     val room_version = "2.6.0"
@@ -73,13 +74,9 @@ dependencies {
     implementation("androidx.room:room-ktx:$room_version")
     kapt("androidx.room:room-compiler:$room_version")
 
-    // ML Kit: Image Labeling
-    implementation("com.google.mlkit:image-labeling:17.0.7")
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.20.0")
 
-    // ML Kit: Custom Model
-    implementation("com.google.mlkit:image-labeling-custom:17.0.1")
-    implementation("com.google.mlkit:common:18.8.0")
-    implementation("com.google.mlkit:vision-common:17.3.0")
+    implementation("org.tensorflow:tensorflow-lite:2.14.0")
 
     // Testing
     testImplementation("junit:junit:4.13.2")

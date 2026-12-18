@@ -1,0 +1,36 @@
+# CookEase: make the code multiplatform-ready
+
+## Goal
+Restructure the Android app so business logic lives in a shared Kotlin
+Multiplatform (KMP) module, keeping Android fully working. iOS/web UIs come later.
+
+## Hard constraints
+- I have NO Mac and can't build iOS. Do not claim any iOS build or test passed.
+  Add iOS source sets as stubs only, and mark them clearly as unverified.
+- Keep the Android app building and passing tests after every step:
+  ./gradlew assembleDebug testDebugUnitTest
+- Do not upgrade Gradle, AGP or Kotlin versions without asking me first.
+- Never read or commit local.properties, keystores or google-services.json
+  secrets. Never hardcode API keys.
+- Ask before deleting files or running destructive git commands.
+- One step per task. Stop and show me a plan before touching >3 files.
+
+## Steps (do in order, commit after each working step)
+1. Audit: summarize current architecture, dependencies and what is
+   Android-specific (Firebase, TFLite, SQLite, UI). Change nothing.
+2. Create a `shared` KMP module (commonMain, androidMain, iosMain). Verify
+   the Android app still builds.
+3. Move pure logic (models, recipe rules, use cases) to commonMain.
+   Remove Android imports from it.
+4. Define interfaces in commonMain for platform features (ImageClassifier
+   for TFLite, auth, storage). Implement Android versions in androidMain.
+   iosMain gets TODO stubs only.
+5. Replace raw SQLite with a multiplatform-friendly option (e.g. SQLDelight).
+   Add migration for existing data and a unit test.
+6. Move toward MVVM with StateFlow so ViewModels live in shared code.
+7. Add unit tests in commonMain for all moved logic.
+8. Write NOTES.md listing everything still needed for iOS (Mac, Xcode,
+   Firebase iOS config, TFLite iOS integration), unverified.
+
+## Done means
+Android builds, tests pass, no secrets committed, and NOTES.md is updated.

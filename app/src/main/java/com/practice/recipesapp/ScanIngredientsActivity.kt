@@ -1,198 +1,200 @@
 package com.practice.recipesapp
 
-import android.Manifest
-import android.app.Activity
 import android.content.Intent
-import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
 import android.net.Uri
 import android.os.Bundle
-import android.provider.MediaStore
-import android.util.Log
-import android.widget.*
+import android.view.inputmethod.EditorInfo
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.app.ActivityCompat
-import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
+import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
+import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
-import com.google.android.material.chip.ChipGroup
-import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.label.ImageLabeling
-import com.google.mlkit.vision.label.custom.CustomImageLabelerOptions
-import com.google.mlkit.common.model.LocalModel
+import com.practice.recipesapp.databinding.ActivityScanIngredientsBinding
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 
 class ScanIngredientsActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityScanIngredientsBinding
+    private val selected = linkedSetOf<String>()
+    private var search: Job? = null
+    private var activeUri: Uri? = null
 
-    private lateinit var btnTakePhoto: Button
-    private lateinit var btnSubmitIngredients: Button
-    private lateinit var btnGenerateRecipes: Button
-    private lateinit var chipGroup: ChipGroup
-    private lateinit var backBtn: ImageView
-    private lateinit var etInputIngredient: EditText
+    private fun cameraUri(): Uri {
+        val folder = File(cacheDir, "scans").apply { mkdirs() }
+        return FileProvider.getUriForFile(this, "$packageName.provider", File(folder, "capture.jpg"))
+    }
 
-    private var ingredientList = mutableSetOf<String>()
-    private val requestImageCapture = 1001
-    private val requestCameraPermission = 2001
+    private val camera = registerForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
+        if (ok) scan(cameraUri())
+    }
 
-    private lateinit var photoUri: Uri
-    private lateinit var photoFile: File
-    private var lastDetected = ""
+    private val gallery = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        uri?.let { scan(it) }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_scan_ingredients)
-
-        btnTakePhoto = findViewById(R.id.btnTakePhoto)
-        btnSubmitIngredients = findViewById(R.id.btnSubmitIngredients)
-        btnGenerateRecipes = findViewById(R.id.btnGenerateRecipes)
-        chipGroup = findViewById(R.id.chipGroup)
-        backBtn = findViewById(R.id.back_btn)
-        etInputIngredient = findViewById(R.id.etInputIngredient)
-
-        backBtn.setOnClickListener { finish() }
-
-        btnTakePhoto.setOnClickListener {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
-                != PackageManager.PERMISSION_GRANTED
-            ) {
-                ActivityCompat.requestPermissions(
-                    this,
-                    arrayOf(Manifest.permission.CAMERA),
-                    requestCameraPermission
-                )
-            } else {
-                launchCamera()
+        binding = ActivityScanIngredientsBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        binding.backBtn.setOnClickListener { finish() }
+        binding.camera.setOnClickListener {
+            try {
+                camera.launch(cameraUri())
+            } catch (_: RuntimeException) {
+                binding.status.setText(R.string.scan_missing_camera)
             }
         }
-
-        btnSubmitIngredients.setOnClickListener {
-            val text = etInputIngredient.text.toString().trim()
-            if (text.isNotBlank() && ingredientList.add(text)) {
-                addChip(text)
-                etInputIngredient.text.clear()
-            }
-            if (lastDetected.isNotBlank() && ingredientList.add(lastDetected)) {
-                addChip(lastDetected)
-                Toast.makeText(this, "Added: $lastDetected", Toast.LENGTH_SHORT).show()
-            }
+        binding.gallery.setOnClickListener { gallery.launch("image/*") }
+        binding.add.setOnClickListener { addManual() }
+        binding.manual.setOnEditorActionListener { _, action, _ ->
+            if (action == EditorInfo.IME_ACTION_DONE) addManual()
+            false
         }
-
-        btnGenerateRecipes.setOnClickListener {
-            if (ingredientList.isEmpty()) {
-                Toast.makeText(this, "No ingredients to generate recipes", Toast.LENGTH_SHORT).show()
-            } else {
-                val joinedIngredients = ingredientList.joinToString(", ")
-                searchRecipes(joinedIngredients)
-            }
+        binding.find.setOnClickListener { findRecipes() }
+        savedInstanceState?.getStringArrayList("selected")?.forEach(::addIngredient)
+        savedInstanceState?.getString("pending")?.let {
+            binding.closeUp.isChecked = savedInstanceState.getBoolean("closeUp")
+            scan(Uri.parse(it))
         }
     }
 
-    private fun launchCamera() {
-        try {
-            photoFile = File(getExternalFilesDir(null), "ingredient_photo.jpg")
-            photoUri = FileProvider.getUriForFile(this, "${packageName}.provider", photoFile)
-
-            val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
-            intent.putExtra(MediaStore.EXTRA_OUTPUT, photoUri)
-            intent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION or Intent.FLAG_GRANT_READ_URI_PERMISSION)
-
-            if (intent.resolveActivity(packageManager) != null) {
-                startActivityForResult(intent, requestImageCapture)
-            } else {
-                Toast.makeText(this, "No camera app found", Toast.LENGTH_SHORT).show()
-            }
-        } catch (e: Exception) {
-            Toast.makeText(this, "Camera error: ${e.message}", Toast.LENGTH_LONG).show()
-        }
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putStringArrayList("selected", ArrayList(selected))
+        outState.putString("pending", activeUri?.toString())
+        outState.putBoolean("closeUp", binding.closeUp.isChecked)
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == requestImageCapture && resultCode == Activity.RESULT_OK) {
-            detectIngredient(photoUri)
-        }
-    }
-
-    private fun detectIngredient(imageUri: Uri) {
-        try {
-            val image = InputImage.fromFilePath(this, imageUri)
-
-            val localModel = LocalModel.Builder()
-                .setAssetFilePath("model.tflite")
-                .build()
-
-            val options = CustomImageLabelerOptions.Builder(localModel)
-                .setConfidenceThreshold(0.6f)
-                .setMaxResultCount(5)
-                .build()
-
-            val labeler = ImageLabeling.getClient(options)
-
-            labeler.process(image)
-                .addOnSuccessListener { labels ->
-                    if (labels.isNotEmpty()) {
-                        for (label in labels) {
-                            Log.d("ML_RESULT", "Label: ${label.text}, Confidence: ${label.confidence}")
-                        }
-
-                        val topLabel = labels[0]
-                        if (topLabel.confidence >= 0.6f) {
-                            lastDetected = topLabel.text.lowercase()
-                            Toast.makeText(this, "Detected: $lastDetected", Toast.LENGTH_SHORT).show()
-                        } else {
-                            lastDetected = ""
-                            Toast.makeText(this, "Low confidence detected", Toast.LENGTH_SHORT).show()
-                        }
-                    } else {
-                        lastDetected = ""
-                        Toast.makeText(this, "No ingredient detected", Toast.LENGTH_SHORT).show()
-                    }
-                }
-                .addOnFailureListener {
-                    lastDetected = ""
-                    Toast.makeText(this, "Detection error: ${it.message}", Toast.LENGTH_SHORT).show()
-                    Log.e("MLKit", "Detection error", it)
-                }
-
-        } catch (e: Exception) {
-            Toast.makeText(this, "Image error: ${e.message}", Toast.LENGTH_LONG).show()
-        }
-    }
-
-    private fun addChip(label: String) {
-        val chip = Chip(this)
-        chip.text = label
-        chip.isCloseIconVisible = true
-        chip.setOnCloseIconClickListener {
-            chipGroup.removeView(chip)
-            ingredientList.remove(label)
-        }
-        chipGroup.addView(chip)
-    }
-
-    private fun searchRecipes(ingredientText: String) {
-        val keywords = ingredientText.split(",").map { it.trim().lowercase() }
-
+    private fun scan(uri: Uri) {
+        val closeUp = binding.closeUp.isChecked
+        activeUri = uri
+        setBusy(true)
+        binding.preview.setImageDrawable(null)
+        binding.photoHint.isVisible = false
+        binding.status.setText(R.string.scan_busy)
         lifecycleScope.launch {
-            val dao = AppDatabase.getDatabase(this@ScanIngredientsActivity).getDao()
-            val allRecipes = dao.getAll().orEmpty().filterNotNull()
-
-            val matchedRecipes = allRecipes.filter { recipe ->
-                keywords.all { keyword ->
-                    recipe.ing?.lowercase()?.contains(keyword) == true
+            try {
+                val (preview, suggestions) = withContext(Dispatchers.IO) {
+                    val glide = Glide.with(applicationContext)
+                    val request = glide.asBitmap().load(uri).disallowHardwareConfig()
+                        .diskCacheStrategy(DiskCacheStrategy.NONE).skipMemoryCache(true)
+                        .fitCenter().submit(1280, 1280)
+                    val photo = try {
+                        request.get().copy(Bitmap.Config.ARGB_8888, true)
+                    } finally {
+                        glide.clear(request)
+                    }
+                    val names = if (closeUp) LocalModels.closeUp(applicationContext, photo) else {
+                        val hits = IngredientDetector.detect(applicationContext, photo)
+                        val canvas = Canvas(photo)
+                        val outline = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                            color = Color.rgb(255, 220, 85)
+                            style = Paint.Style.STROKE
+                            strokeWidth = photo.width / 150f
+                        }
+                        hits.forEach { canvas.drawRect(it.box, outline) }
+                        hits.map { it.name }.distinct()
+                    }
+                    photo to names
                 }
+                binding.preview.setImageBitmap(preview)
+                suggestions.forEach(::addIngredient)
+                binding.status.text = if (suggestions.isEmpty()) getString(R.string.scan_none)
+                    else getString(R.string.scan_review, suggestions.joinToString(", "))
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                showScanError()
+            } catch (_: LinkageError) {
+                showScanError()
+            } finally {
+                activeUri = null
+                setBusy(false)
             }
+        }
+    }
 
-            runOnUiThread {
-                if (matchedRecipes.isNotEmpty()) {
-                    val titles = matchedRecipes.joinToString("\n") { it.tittle }
-                    Toast.makeText(this@ScanIngredientsActivity, "Recipes:\n$titles", Toast.LENGTH_LONG).show()
-                } else {
-                    Toast.makeText(this@ScanIngredientsActivity, "No matching recipes found", Toast.LENGTH_SHORT).show()
-                }
+    private fun showScanError() {
+        binding.photoHint.isVisible = true
+        binding.status.setText(R.string.scan_failed)
+    }
+
+    private fun setBusy(busy: Boolean) {
+        binding.busy.isVisible = busy
+        binding.camera.isEnabled = !busy
+        binding.gallery.isEnabled = !busy
+        binding.closeUp.isEnabled = !busy
+        binding.find.isEnabled = !busy
+    }
+
+    private fun addManual() {
+        binding.manual.text.toString().split(',').forEach(::addIngredient)
+        binding.manual.text.clear()
+    }
+
+    private fun addIngredient(raw: String) {
+        val name = IngredientMatcher.canonical(raw)
+        if (name.isBlank() || !selected.add(name)) return
+        clearResults()
+        val chip = Chip(this).apply {
+            text = name
+            isCloseIconVisible = true
+            setOnCloseIconClickListener {
+                selected.remove(name)
+                binding.chips.removeView(this)
+                clearResults()
             }
+        }
+        binding.chips.addView(chip)
+    }
+
+    private fun clearResults() {
+        search?.cancel()
+        binding.results.removeAllViews()
+    }
+
+    private fun findRecipes() {
+        addManual()
+        clearResults()
+        val items = selected.toSet()
+        if (items.isEmpty()) {
+            binding.manual.error = getString(R.string.scan_empty)
+            return
+        }
+        search = lifecycleScope.launch {
+            val recipes = AppDatabase.getDatabase(applicationContext).getDao().getAll()
+            val matches = withContext(Dispatchers.Default) {
+                recipes.map { it to IngredientMatcher.matchCount(it.ing, items) }
+                    .filter { it.second > 0 }.sortedByDescending { it.second }
+            }
+            if (matches.isEmpty()) {
+                Toast.makeText(this@ScanIngredientsActivity, R.string.scan_no_matches, Toast.LENGTH_LONG).show()
+            }
+            for ((recipe, count) in matches) {
+                binding.results.addView(MaterialButton(this@ScanIngredientsActivity, null,
+                    com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
+                    text = getString(R.string.scan_match, recipe.tittle.trim(), count, items.size)
+                    setOnClickListener {
+                        startActivity(Intent(context, RecipeActivity::class.java)
+                            .putExtra("img", recipe.img).putExtra("tittle", recipe.tittle)
+                            .putExtra("ing", recipe.ing).putExtra("des", recipe.des))
+                    }
+                })
+            }
+            binding.root.post { binding.root.smoothScrollTo(0, binding.find.top) }
         }
     }
 }
